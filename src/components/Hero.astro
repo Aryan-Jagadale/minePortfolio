@@ -1,0 +1,28 @@
+---
+import BlackHole from './BlackHole';
+import ExternalLink from './ExternalLink.astro';
+import { profile, links } from '../data/site';
+---
+
+<div class="hero-bg">
+  <!-- Decorative. Hydrated only on screens wider than a phone, so phones download none of its JavaScript. -->
+  <BlackHole client:media="(min-width: 721px) and (min-height: 481px)" />
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow mono">{profile.location}</p>
+      <h1>{profile.name}</h1>
+      <p class="role">{profile.role}</p>
+      <p class="summary">{profile.summary}</p>
+      <p class="now">
+        <span class="dot" aria-hidden="true"></span>
+        <span><b>Currently</b> at {profile.current.company}, {profile.current.place} — {profile.current.text}</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href={`mailto:${profile.email}`}>Email me</a>
+        <ExternalLink class="btn" href={links.resume}>Resume</ExternalLink>
+        <ExternalLink class="btn" href={links.linkedin}>LinkedIn</ExternalLink>
+        <ExternalLink class="btn" href={links.github}>GitHub</ExternalLink>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+---
+import { experience } from '../data/site';
+
+// "**bold**" markers in the data become <strong>. Odd-indexed pieces after the split are the bold ones.
+const pieces = (text: string) => text.split('**');
+---
+
+<section id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp">Experience</h2>
+
+  {
+    experience.map((job) => (
+      <article class="job">
+        <div>
+          <h3>
+            <span>{job.role}</span>
+            <span class="sr-only"> at </span>
+            <span class="co">{job.company}</span>
+          </h3>
+          <p class="meta">
+            <time datetime={job.start.iso}>{job.start.label}</time> –{' '}
+            {job.end === 'present' ? 'present' : <time datetime={job.end.iso}>{job.end.label}</time>}
+            <br />
+            {job.place}
+          </p>
+        </div>
+        <div>
+          <ul>
+            {job.bullets.map((b) => (
+              <li>{pieces(b).map((part, i) => (i % 2 === 1 ? <strong>{part}</strong> : part))}</li>
+            ))}
+          </ul>
+          <p class="tech mono"><span>Tech:</span> {job.tech}</p>
+        </div>
+      </article>
+    ))
+  }
+</section>

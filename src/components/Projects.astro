@@ -1,0 +1,28 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { projects } from '../data/site';
+---
+
+<section id="projects" aria-labelledby="h-proj">
+  <h2 id="h-proj">Projects</h2>
+
+  {
+    projects.length === 0 ? (
+      <div class="placeholder">Selected projects coming soon.</div>
+    ) : (
+      <ul class="projects">
+        {projects.map((p) => (
+          <li class="project">
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <p class="tech mono"><span>Stack:</span> {p.stack}</p>
+            <p class="project-links">
+              {p.github && <ExternalLink class="btn" href={p.github}>GitHub</ExternalLink>}
+              {p.live && <ExternalLink class="btn" href={p.live}>Live demo</ExternalLink>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

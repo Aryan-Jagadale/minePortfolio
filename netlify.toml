@@ -1,0 +1,23 @@
+# Netlify settings. Astro builds a fully static site into dist/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Once the final domain is decided, set SITE_URL in Netlify (Site settings > Environment variables)
+# so the canonical link, social tags, sitemap, robots.txt and llms.txt all use it. No code change needed.
+
+# NOTE: no catch-all "/* /index.html 200" redirect on purpose. This is a real static site, so unknown
+# URLs must return the real 404 page (dist/404.html). A catch-all would turn every bad URL into a soft 404.
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

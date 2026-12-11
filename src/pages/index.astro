@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Dock from '../components/Dock';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import { profile, links, nav } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <Dock
+      client:load
+      nav={nav}
+      resume={links.resume}
+      email={profile.email}
+      initials={profile.initials}
+      name={profile.name}
+    />
+  </header>
+
+  <main id="main">
+    <Hero />
+    <div class="wrap">
+      <Experience />
+      <Projects />
+      <Skills />
+      <Education />
+      <Contact />
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© {year} {profile.name}</div>
+  </footer>
+</Base>

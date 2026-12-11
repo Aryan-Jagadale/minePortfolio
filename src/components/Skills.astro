@@ -1,0 +1,17 @@
+---
+import { skills } from '../data/site';
+---
+
+<section id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">Skills</h2>
+  <dl class="skills">
+    {
+      skills.map((s) => (
+        <Fragment>
+          <dt>{s.group}</dt>
+          <dd>{s.items}</dd>
+        </Fragment>
+      ))
+    }
+  </dl>
+</section>
