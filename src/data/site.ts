@@ -15,7 +15,7 @@ export const profile = {
   country: 'IN',
   email: 'aryansjagadale@gmail.com',
   description:
-    'Aryan Jagadale is a full-stack software engineer at SolarSquare Energy. Node.js, React and AWS: lead qualification, payments, messaging and OCR.',
+    'Aryan Jagadale is a full-stack software engineer at SolarSquare Energy. Node.js, React and AWS: lead qualification, payments and messaging.',
   ogImageAlt:
     'Aryan Jagadale, software engineer, with a black hole animation on a dark background',
   current: {
@@ -55,7 +55,6 @@ export const experience: Job[] = [
       'Designed an event-driven pipeline on MongoDB Change Streams and AWS SQS that triggers real-time WhatsApp messages and syncs events to Moengage, with a dead-letter queue so no message is lost.',
       "Integrated CreditFair's credit-eligibility API into onboarding (**~50K checks a day**) with webhooks, retries and 3-month result reuse, so customers see loan offers instantly.",
       'Built a WebSocket chat system with Freshchat for Sales Consultants and customers: **~50K chats a month**, using DOM virtualization for smooth scrolling.',
-      'Built an OCR pipeline for PAN-card verification (Tesseract, OpenAI, Flask, S3-triggered Lambda), automating KYC data entry for **60K+ customer records**.',
     ],
     tech: 'React, AWS (S3, EC2, ElastiCache, CloudFront, Lambda, DynamoDB, SQS), MongoDB, MySQL, Flask',
   },
@@ -105,7 +104,7 @@ export const knowsAbout = ['Node.js', 'React', 'TypeScript', 'Go', 'AWS', 'Mongo
 // Order matters: it is the order of the nav links and of the sections on the page.
 export const nav = [
   { href: '#experience', label: 'Experience', short: 'Work' },
-  { href: '#projects', label: 'Projects' },
+  // { href: '#projects', label: 'Projects' }, // re-enable together with <Projects /> in src/pages/index.astro
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ] as const;

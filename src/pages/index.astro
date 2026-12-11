@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Dock from '../components/Dock';
 import Hero from '../components/Hero.astro';
 import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
+// import Projects from '../components/Projects.astro'; // hidden until projects are added (see src/data/site.ts)
 import Skills from '../components/Skills.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     <Hero />
     <div class="wrap">
       <Experience />
-      <Projects />
+      {/* <Projects /> hidden until projects are added: re-enable the import above, this line, and the nav entry in src/data/site.ts */}
       <Skills />
       <Education />
       <Contact />
