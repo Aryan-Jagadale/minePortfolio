@@ -10,7 +10,7 @@ export const profile = {
   jobTitle: 'Software Engineer (SDE-I)',
   role: 'Software Engineer (SDE-I) · Full\u2011stack, AWS',
   summary:
-    'I build lead-qualification, payments, messaging and verification systems that run at scale.',
+    'I build lead-qualification, payments and messaging systems that run at scale.',
   location: 'India',
   country: 'IN',
   email: 'aryansjagadale@gmail.com',
@@ -56,7 +56,7 @@ export const experience: Job[] = [
       "Integrated CreditFair's credit-eligibility API into onboarding (**~50K checks a day**) with webhooks, retries and 3-month result reuse, so customers see loan offers instantly.",
       'Built a WebSocket chat system with Freshchat for Sales Consultants and customers: **~50K chats a month**, using DOM virtualization for smooth scrolling.',
     ],
-    tech: 'React, AWS (S3, EC2, ElastiCache, CloudFront, Lambda, DynamoDB, SQS), MongoDB, MySQL, Flask',
+    tech: 'React, AWS (S3, EC2, ElastiCache, CloudFront, Lambda, DynamoDB, SQS), MongoDB, MySQL',
   },
   {
     role: 'SDE Intern',
