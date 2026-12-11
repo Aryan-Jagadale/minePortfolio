@@ -1,0 +1,7 @@
+---
+// Link that opens in a new tab and says so to screen-reader users.
+interface Props { href: string; class?: string }
+const { href, class: className } = Astro.props;
+---
+
+<a href={href} class={className} target="_blank" rel="noreferrer"><slot /><span class="sr-only"> (opens in a new tab)</span></a>

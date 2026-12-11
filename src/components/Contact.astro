@@ -1,0 +1,15 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { profile, links } from '../data/site';
+---
+
+<section id="contact" class="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <p>Open to conversations about engineering roles. The best way to reach me is email.</p>
+  <div class="links">
+    <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <ExternalLink class="btn" href={links.linkedin}>LinkedIn</ExternalLink>
+    <ExternalLink class="btn" href={links.github}>GitHub</ExternalLink>
+    <ExternalLink class="btn" href={links.blog}>Blog</ExternalLink>
+  </div>
+</section>
