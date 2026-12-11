@@ -231,6 +231,8 @@ export function createBlackHole(canvas: HTMLCanvasElement): BlackHoleHandle {
     c.beginPath();
     c.arc(cx, cy, hz * 1.13, 0, 7);
     c.stroke();
+    // First frame is on the canvas: let CSS fade it in (see .blackhole[data-ready]).
+    if (!canvas.hasAttribute('data-ready')) canvas.setAttribute('data-ready', '');
   }
 
   function loop(t: number) {

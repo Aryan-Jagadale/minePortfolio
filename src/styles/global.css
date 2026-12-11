@@ -8,6 +8,7 @@
     --accent: #f2b84b;
     --accent-ink: #1a1405;
     --maxw: 920px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -28,22 +29,25 @@
   .dock .links { position: relative; display: flex; flex-wrap: nowrap; }
   .dock .links ul { display: flex; flex-wrap: nowrap; gap: 2px; list-style: none; }
   .dock .links a { position: relative; z-index: 1; display: block; padding: 7px 12px; border-radius: var(--r); font-size: 13.5px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s, border-radius .45s cubic-bezier(.3,.8,.3,1); white-space: nowrap; }
-  .dock .links a:hover, .dock .links a[aria-current="true"] { color: var(--text); }
+  .dock .links a[aria-current="true"] { color: var(--text); }
+  @media (hover: hover) and (pointer: fine) { .dock .links a:hover { color: var(--text); } }
   .dock .pill { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: var(--r); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.08); transition: transform .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1), opacity .2s, border-radius .45s cubic-bezier(.3,.8,.3,1); opacity: 0; pointer-events: none; }
   .dock .sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; flex: none; }
-  .dock .act { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: var(--r); transition: border-radius .45s cubic-bezier(.3,.8,.3,1), background .2s, filter .2s; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .dock .act { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: var(--r); transition: border-radius .45s cubic-bezier(.3,.8,.3,1), background .2s, filter .2s, transform 160ms var(--ease-out); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .dock .act.ghost { color: var(--text); }
-  .dock .act.ghost:hover { background: rgba(255,255,255,.08); }
+  @media (hover: hover) and (pointer: fine) { .dock .act.ghost:hover { background: rgba(255,255,255,.08); } }
   .dock .act.solid { background: var(--accent); color: var(--accent-ink); }
-  .dock .act.solid:hover { filter: brightness(1.08); }
+  @media (hover: hover) and (pointer: fine) { .dock .act.solid:hover { filter: brightness(1.08); } }
+  .dock .act:active { transform: scale(0.97); }
   .dock .short { display: none; }
   section { scroll-margin-top: 90px; }
 
   /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: transparent; }
-  .btn:hover { border-color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: transparent; transition: transform 160ms var(--ease-out), border-color 150ms var(--ease-out), filter 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .btn:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--muted); } }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.08); }
+  @media (hover: hover) and (pointer: fine) { .btn.primary:hover { filter: brightness(1.08); } }
 
   /* Hero */
   .hero { padding: 128px 0 80px; }
@@ -62,19 +66,27 @@
   .blackhole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 38%, #000 68%), linear-gradient(to bottom, #000 80%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect;
-    mask-image: linear-gradient(to right, transparent 0%, transparent 38%, #000 68%), linear-gradient(to bottom, #000 80%, transparent 100%); }
+    mask-image: linear-gradient(to right, transparent 0%, transparent 38%, #000 68%), linear-gradient(to bottom, #000 80%, transparent 100%);
+    opacity: 0; }
+  /* Fades in once the first frame is drawn (blackhole.ts sets data-ready), so it never pops in. */
+  .blackhole[data-ready] { opacity: 1; transition: opacity 600ms var(--ease-out); }
   .hero-bg .wrap { position: relative; z-index: 1; }
   @media (max-width: 720px), (max-height: 480px) { .blackhole { display: none; } }
 
   /* Accessibility helpers */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   .job h3 > span:not(.sr-only) { display: block; }
-  .bh-toggle { position: absolute; right: 24px; bottom: 20px; z-index: 2; min-height: 36px; padding: 0 14px; font: 500 12px/1 "IBM Plex Mono", monospace; color: var(--muted); background: rgba(22,26,31,.85); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
-  .bh-toggle:hover { color: var(--text); border-color: var(--muted); }
+  .bh-toggle { position: absolute; right: 24px; bottom: 20px; z-index: 2; min-height: 36px; padding: 0 14px; font: 500 12px/1 "IBM Plex Mono", monospace; color: var(--muted); background: rgba(22,26,31,.85); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: opacity 200ms var(--ease-out), transform 160ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .bh-toggle:hover { color: var(--text); border-color: var(--muted); } }
+  .bh-toggle:active { transform: scale(0.97); }
+  /* The button is rendered after hydration; fade it in instead of popping. */
+  @starting-style { .bh-toggle { opacity: 0; } }
   @media (max-width: 720px), (max-height: 480px) { .bh-toggle { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .dock, .dock *, .dock::after { transition: none !important; }
+    .btn:active, .bh-toggle:active, .dock .act:active { transform: none; }
+    .blackhole[data-ready] { transition-duration: 200ms; }
   }
   @media (forced-colors: active) {
     .btn, .dock .act, .bh-toggle { border: 1px solid ButtonText; }
