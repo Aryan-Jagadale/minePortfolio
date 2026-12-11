@@ -9,6 +9,17 @@
 # NOTE: no catch-all "/* /index.html 200" redirect on purpose. This is a real static site, so unknown
 # URLs must return the real 404 page (dist/404.html). A catch-all would turn every bad URL into a soft 404.
 
+# The old React app had /aboutme and /collab. Keep those old links working.
+[[redirects]]
+  from = "/aboutme"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/collab"
+  to = "/#contact"
+  status = 301
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]
